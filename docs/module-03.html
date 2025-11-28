@@ -1,0 +1,401 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2025-11-28T09:52:51.075145"><title>Module 3 : D&eacute;ploiement et Gestion avec Docker Swarm | Swarm et Kubernetes</title><script type="application/json" id="virtual-toc-data">[{"id":"objectifs-p-dagogiques","level":0,"title":"Objectifs Pédagogiques","anchor":"#objectifs-p-dagogiques"},{"id":"notions-abord-es-et-comp-tences-du-reac","level":0,"title":"Notions Abordées et Compétences du REAC","anchor":"#notions-abord-es-et-comp-tences-du-reac"},{"id":"3-1-d-ploiement-de-services-donner-le-premier-ordre","level":0,"title":"3.1. Déploiement de Services : Donner le premier ordre","anchor":"#3-1-d-ploiement-de-services-donner-le-premier-ordre"},{"id":"3-2-gestion-des-r-pliques-et-scalabilit-s-adapter-la-demande","level":0,"title":"3.2. Gestion des Répliques et Scalabilité : S\u0027adapter à la demande","anchor":"#3-2-gestion-des-r-pliques-et-scalabilit-s-adapter-la-demande"},{"id":"3-3-mise-jour-et-rollback-de-services-voluer-sans-tout-casser","level":0,"title":"3.3. Mise à Jour et Rollback de Services : Évoluer sans tout casser","anchor":"#3-3-mise-jour-et-rollback-de-services-voluer-sans-tout-casser"},{"id":"3-4-d-ploiement-de-stacks-avec-docker-compose-l-orchestre-au-complet","level":0,"title":"3.4. Déploiement de Stacks avec Docker Compose : L\u0027orchestre au complet","anchor":"#3-4-d-ploiement-de-stacks-avec-docker-compose-l-orchestre-au-complet"},{"id":"exemple-d-ployer-l-application-de-vote-en-mode-swarm","level":0,"title":"Exemple : Déployer l\u0027Application de Vote en mode Swarm","anchor":"#exemple-d-ployer-l-application-de-vote-en-mode-swarm"},{"id":"auto-valuation","level":0,"title":"Auto-évaluation","anchor":"#auto-valuation"},{"id":"conclusion","level":0,"title":"Conclusion","anchor":"#conclusion"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.22.0-b776/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Module 3 : D&eacute;ploiement et Gestion avec Docker Swarm | Swarm et Kubernetes"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Swarm et Kubernetes Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-03.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Module 3 : D&eacute;ploiement et Gestion avec Docker Swarm | Swarm et Kubernetes"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-03.html#webpage",
+    "url": "writerside-documentation/module-03.html",
+    "name": "Module 3 : D&eacute;ploiement et Gestion avec Docker Swarm | Swarm et Kubernetes",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Swarm et Kubernetes Help"
+}</script><!-- End Schema.org --></head><body data-id="module-03" data-main-title="Module 3 : Déploiement et Gestion avec Docker Swarm" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs=""><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Swarm et Kubernetes  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-03" id="module-03.md">Module 3 : Déploiement et Gestion avec Docker Swarm</h1><p id="z3x0o0c_3">Dans le module pr&eacute;c&eacute;dent, nous avons assembl&eacute; notre usine. Nous avons connect&eacute; les machines, &eacute;tabli la hi&eacute;rarchie entre les managers (les contrema&icirc;tres) et les workers (les ouvriers). Pour l'instant, notre usine est impeccable, mais silencieuse. Les machines sont allum&eacute;es, mais elles n'ont re&ccedil;u aucune instruction.</p><p id="z3x0o0c_4">Ce module est celui o&ugrave; nous passons de l'architecte &agrave; l'ing&eacute;nieur de production. Nous allons apprendre &agrave; donner des ordres &agrave; notre cluster : comment d&eacute;marrer une production, comment acc&eacute;l&eacute;rer la cadence lorsque la demande explose, et comment changer de mod&egrave;le de production sans jamais arr&ecirc;ter les machines. Vous allez devenir le v&eacute;ritable pilote de votre infrastructure Swarm.</p><section class="chapter"><h2 id="objectifs-p-dagogiques" data-toc="objectifs-p-dagogiques">Objectifs P&eacute;dagogiques</h2><p id="z3x0o0c_14">&Agrave; la fin de ce module, vous serez capable de :</p><ul class="list _bullet" id="z3x0o0c_15"><li class="list__item" id="z3x0o0c_16"><p id="z3x0o0c_21"><span class="control" id="z3x0o0c_22">D&eacute;ployer</span> une application conteneuris&eacute;e en tant que service sur un cluster Swarm.</p></li><li class="list__item" id="z3x0o0c_17"><p id="z3x0o0c_23"><span class="control" id="z3x0o0c_24">Mettre &agrave; l'&eacute;chelle</span> (scaler) un service pour r&eacute;pondre aux variations de charge.</p></li><li class="list__item" id="z3x0o0c_18"><p id="z3x0o0c_25"><span class="control" id="z3x0o0c_26">Mettre &agrave; jour</span> un service en utilisant une strat&eacute;gie de &quot;rolling update&quot; pour garantir une absence d'interruption.</p></li><li class="list__item" id="z3x0o0c_19"><p id="z3x0o0c_27"><span class="control" id="z3x0o0c_28">Effectuer un rollback</span> vers une version pr&eacute;c&eacute;dente en cas de probl&egrave;me.</p></li><li class="list__item" id="z3x0o0c_20"><p id="z3x0o0c_29"><span class="control" id="z3x0o0c_30">D&eacute;ployer</span> une application multi-services compl&egrave;te en utilisant une stack Swarm.</p></li></ul></section><section class="chapter"><h2 id="notions-abord-es-et-comp-tences-du-reac" data-toc="notions-abord-es-et-comp-tences-du-reac">Notions Abord&eacute;es et Comp&eacute;tences du REAC</h2><p id="z3x0o0c_31">Ce module est au c&oelig;ur du d&eacute;ploiement d'applications modernes et distribu&eacute;es.</p><ul class="list _bullet" id="z3x0o0c_32"><li class="list__item" id="z3x0o0c_34"><p id="z3x0o0c_36"><span class="control" id="z3x0o0c_37">Notions :</span> Service Swarm, T&acirc;che, R&eacute;plique, Scalabilit&eacute; horizontale, D&eacute;ploiement continu (Rolling Update), Rollback, Stack Swarm, Fichier Compose v3.</p></li><li class="list__item" id="z3x0o0c_35"><p id="z3x0o0c_38"><span class="control" id="z3x0o0c_40">Comp&eacute;tences associ&eacute;es au titre CDA (exemples) :</span></p><ul class="list _bullet" id="z3x0o0c_39"><li class="list__item" id="z3x0o0c_41"><p id="z3x0o0c_43"><span class="control" id="z3x0o0c_44">CCP3 - Concevoir et d&eacute;velopper une application multicouche r&eacute;partie :</span> D&eacute;ployer, configurer et mettre &agrave; jour les diff&eacute;rentes couches d'une application dans un environnement de production simul&eacute;.</p></li><li class="list__item" id="z3x0o0c_42"><p id="z3x0o0c_45"><span class="control" id="z3x0o0c_46">CCP4 - Participer &agrave; la gestion du cycle de vie d'une application :</span> Mettre en &oelig;uvre des strat&eacute;gies de d&eacute;ploiement et de mise &agrave; jour qui minimisent l'impact sur les utilisateurs.</p></li></ul></li></ul></section><section class="chapter"><h2 id="3-1-d-ploiement-de-services-donner-le-premier-ordre" data-toc="3-1-d-ploiement-de-services-donner-le-premier-ordre">3.1. D&eacute;ploiement de Services : Donner le premier ordre</h2><section class="chapter"><h3 id="le-probl-me-une-usine-vide-ne-sert-rien" data-toc="le-probl-me-une-usine-vide-ne-sert-rien">Le Probl&egrave;me : Une usine vide ne sert &agrave; rien</h3><p id="z3x0o0c_50">Notre cluster est pr&ecirc;t, mais il ne fait rien. Comment lui dire : &quot;Je veux que tu fasses tourner un serveur web Nginx, et je veux qu'il soit accessible depuis l'ext&eacute;rieur&quot; ?</p><p id="z3x0o0c_51">Avec un simple conteneur, nous utilisions <code class="code" id="z3x0o0c_53">docker run</code>. C'&eacute;tait un ordre direct et imp&eacute;ratif : &quot;Ex&eacute;cute ceci, maintenant&quot;. Mais dans un cluster, nous ne voulons pas dire &quot;Ex&eacute;cute ce conteneur sur la machine X&quot;. Nous voulons dire au manager : &quot;Mon <span class="control" id="z3x0o0c_54">objectif</span> est d'avoir un serveur web qui tourne. D&eacute;brouille-toi pour que ce soit le cas, et assure-toi qu'il reste en vie&quot;. C'est une approche <span class="control" id="z3x0o0c_55">d&eacute;clarative</span>.</p><p id="z3x0o0c_52">L'analogie est celle du <span class="control" id="z3x0o0c_56">thermostat</span>. Vous ne dites pas &agrave; votre chaudi&egrave;re &quot;Allume-toi pendant 5 minutes&quot;. Vous lui donnez un objectif : &quot;Je veux que la temp&eacute;rature soit de 20&deg;C&quot;. Le thermostat (l'orchestrateur) compare en permanence la temp&eacute;rature actuelle (l'&eacute;tat r&eacute;el) &agrave; votre objectif (l'&eacute;tat d&eacute;sir&eacute;) et allume ou &eacute;teint la chaudi&egrave;re pour maintenir cet &eacute;tat. C'est la <span class="control" id="z3x0o0c_57">boucle de r&eacute;conciliation</span>.</p></section><section class="chapter"><h3 id="la-th-orie-de-docker-run-docker-service-create" data-toc="la-th-orie-de-docker-run-docker-service-create">La Th&eacute;orie : De <code class="code" id="z3x0o0c_63">docker run</code> &agrave; <code class="code" id="z3x0o0c_64">docker service create</code></h3><p id="z3x0o0c_59">Dans Swarm, l'unit&eacute; de d&eacute;ploiement est le <span class="control" id="z3x0o0c_65">service</span>. La commande <code class="code" id="z3x0o0c_66">docker service create</code> est l'&eacute;quivalent d&eacute;claratif de <code class="code" id="z3x0o0c_67">docker run</code>.</p><div class="table-wrapper"><table class="wide" id="z3x0o0c_60"><thead><tr class="ijRowHead" id="z3x0o0c_68"><th id="z3x0o0c_71"><p><code class="code" id="z3x0o0c_73">docker run</code> (Imp&eacute;ratif)</p></th><th id="z3x0o0c_72"><p><code class="code" id="z3x0o0c_74">docker service create</code> (D&eacute;claratif)</p></th></tr></thead><tbody><tr id="z3x0o0c_69"><td id="z3x0o0c_75"><p>&quot;D&eacute;marre <span class="control" id="z3x0o0c_77">un conteneur</span> sur <span class="control" id="z3x0o0c_78">cette machine</span> .&quot;</p></td><td id="z3x0o0c_76"><p>&quot;Assure-toi qu'il y ait <span class="control" id="z3x0o0c_79">N conteneurs (t&acirc;ches)</span> de ce type qui tournent <span class="control" id="z3x0o0c_80">quelque part dans le cluster</span> .&quot;</p></td></tr><tr id="z3x0o0c_70"><td id="z3x0o0c_81"><p>Si le conteneur s'arr&ecirc;te, il reste arr&ecirc;t&eacute;.</p></td><td id="z3x0o0c_82"><p>Si une t&acirc;che s'arr&ecirc;te, le manager la red&eacute;marre ailleurs pour maintenir l'&eacute;tat d&eacute;sir&eacute;.</p></td></tr></tbody></table></div><p id="z3x0o0c_61">La commande <code class="code" id="z3x0o0c_83">docker service create</code> prend des options tr&egrave;s similaires &agrave; <code class="code" id="z3x0o0c_84">docker run</code>, comme <code class="code" id="z3x0o0c_85">--name</code>, <code class="code" id="z3x0o0c_86">-p</code> (qui devient <code class="code" id="z3x0o0c_87">--publish</code>), etc.</p><style>.theme-dark .plantuml > svg {filter: hue-rotate(180deg) invert(0.9);}div.plantuml {overflow-x: auto;}</style><div class="plantuml"><?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="483px" preserveAspectRatio="none" style="width:1030px;height:483px;background:#FFFFFF;" version="1.1" viewBox="0 0 1030 483" width="1030px" zoomAndPan="magnify"><defs/><g><rect fill="#FFFFFF" height="471.2231" style="stroke:#000000;stroke-width:1.0;" width="516" x="358.5" y="6"/><text fill="#000000" font-family="Verdana" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="106" x="563.5" y="19.0698">Cluster Swarm</text><rect fill="#FFFFFF" height="263.3945" style="stroke:#000000;stroke-width:1.0;" width="10" x="404.5" y="114.814"/><rect fill="#FFFFFF" height="72.5986" style="stroke:#000000;stroke-width:1.0;" width="10" x="602.5" y="203.2119"/><rect fill="#FFFFFF" height="72.5986" style="stroke:#000000;stroke-width:1.0;" width="10" x="816.5" y="305.6099"/><line style="stroke:#000000;stroke-width:1.0;" x1="28" x2="28" y1="83.0146" y2="396.2085"/><line style="stroke:#000000;stroke-width:1.0;" x1="409.5" x2="409.5" y1="83.0146" y2="396.2085"/><line style="stroke:#000000;stroke-width:1.0;" x1="607.5" x2="607.5" y1="83.0146" y2="396.2085"/><line style="stroke:#000000;stroke-width:1.0;" x1="821.5" x2="821.5" y1="83.0146" y2="396.2085"/><text fill="#000000" font-family="Verdana" font-size="14" lengthAdjust="spacing" textLength="31" x="10" y="80.0752">User</text><ellipse cx="28.5" cy="14" fill="#FFFFFF" rx="8" ry="8" style="stroke:#000000;stroke-width:1.0;"/><path d="M28.5,22 L28.5,49 M15.5,30 L41.5,30 M28.5,49 L15.5,64 M28.5,49 L41.5,64 " fill="none" style="stroke:#000000;stroke-width:1.0;"/><text fill="#000000" font-family="Verdana" font-size="14" lengthAdjust="spacing" textLength="31" x="10" y="409.2837">User</text><ellipse cx="28.5" cy="421.2231" fill="#FFFFFF" rx="8" ry="8" style="stroke:#000000;stroke-width:1.0;"/><path d="M28.5,429.2231 L28.5,456.2231 M15.5,437.2231 L41.5,437.2231 M28.5,456.2231 L15.5,471.2231 M28.5,456.2231 L41.5,471.2231 " fill="none" style="stroke:#000000;stroke-width:1.0;"/><rect fill="#FFFFFF" height="31.0146" rx="2.5" ry="2.5" style="stroke:#000000;stroke-width:1.0;" width="74" x="372.5" y="51"/><text fill="#000000" font-family="Verdana" font-size="14" lengthAdjust="spacing" textLength="60" x="379.5" y="72.0752">Manager</text><rect fill="#FFFFFF" height="31.0146" rx="2.5" ry="2.5" style="stroke:#000000;stroke-width:1.0;" width="74" x="372.5" y="395.2085"/><text fill="#000000" font-family="Verdana" font-size="14" lengthAdjust="spacing" textLength="60" x="379.5" y="416.2837">Manager</text><rect fill="#FFFFFF" height="31.0146" rx="2.5" ry="2.5" style="stroke:#000000;stroke-width:1.0;" width="78" x="568.5" y="51"/><text fill="#000000" font-family="Verdana" font-size="14" lengthAdjust="spacing" textLength="64" x="575.5" y="72.0752">Worker 1</text><rect fill="#FFFFFF" height="31.0146" rx="2.5" ry="2.5" style="stroke:#000000;stroke-width:1.0;" width="78" x="568.5" y="395.2085"/><text fill="#000000" font-family="Verdana" font-size="14" lengthAdjust="spacing" textLength="64" x="575.5" y="416.2837">Worker 1</text><rect fill="#FFFFFF" height="31.0146" rx="2.5" ry="2.5" style="stroke:#000000;stroke-width:1.0;" width="78" x="782.5" y="51"/><text fill="#000000" font-family="Verdana" font-size="14" lengthAdjust="spacing" textLength="64" x="789.5" y="72.0752">Worker 2</text><rect fill="#FFFFFF" height="31.0146" rx="2.5" ry="2.5" style="stroke:#000000;stroke-width:1.0;" width="78" x="782.5" y="395.2085"/><text fill="#000000" font-family="Verdana" font-size="14" lengthAdjust="spacing" textLength="64" x="789.5" y="416.2837">Worker 2</text><rect fill="#FFFFFF" height="263.3945" style="stroke:#000000;stroke-width:1.0;" width="10" x="404.5" y="114.814"/><rect fill="#FFFFFF" height="72.5986" style="stroke:#000000;stroke-width:1.0;" width="10" x="602.5" y="203.2119"/><rect fill="#FFFFFF" height="72.5986" style="stroke:#000000;stroke-width:1.0;" width="10" x="816.5" y="305.6099"/><polygon fill="#000000" points="392.5,110.814,402.5,114.814,392.5,118.814,396.5,114.814" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;" x1="28.5" x2="398.5" y1="114.814" y2="114.814"/><text fill="#000000" font-family="Verdana" font-size="13" lengthAdjust="spacing" textLength="145" x="35.5" y="110.0845">docker service create</text><text fill="#000000" font-family="Verdana" font-size="13" lengthAdjust="spacing" text-decoration="line-through" textLength="65" x="185.5" y="110.0845">replicas 2</text><text fill="#000000" font-family="Verdana" font-size="13" lengthAdjust="spacing" textLength="137" x="255.5" y="110.0845">name my-web nginx</text><line style="stroke:#000000;stroke-width:1.0;" x1="414.5" x2="456.5" y1="160.4126" y2="160.4126"/><line style="stroke:#000000;stroke-width:1.0;" x1="456.5" x2="456.5" y1="160.4126" y2="173.4126"/><line style="stroke:#000000;stroke-width:1.0;" x1="415.5" x2="456.5" y1="173.4126" y2="173.4126"/><polygon fill="#000000" points="425.5,169.4126,415.5,173.4126,425.5,177.4126,421.5,173.4126" style="stroke:#000000;stroke-width:1.0;"/><text fill="#000000" font-family="Verdana" font-size="13" lengthAdjust="spacing" textLength="115" x="421.5" y="139.8838">Cr&#233;e le "Service"</text><text fill="#000000" font-family="Verdana" font-size="13" lengthAdjust="spacing" textLength="174" x="421.5" y="155.6831">(&#233;tat d&#233;sir&#233; : 2 r&#233;pliques)</text><polygon fill="#000000" points="590.5,199.2119,600.5,203.2119,590.5,207.2119,594.5,203.2119" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;" x1="414.5" x2="596.5" y1="203.2119" y2="203.2119"/><text fill="#000000" font-family="Verdana" font-size="13" lengthAdjust="spacing" textLength="106" x="421.5" y="198.4824">Planifie T&#226;che 1</text><line style="stroke:#000000;stroke-width:1.0;" x1="612.5" x2="654.5" y1="233.0112" y2="233.0112"/><line style="stroke:#000000;stroke-width:1.0;" x1="654.5" x2="654.5" y1="233.0112" y2="246.0112"/><line style="stroke:#000000;stroke-width:1.0;" x1="613.5" x2="654.5" y1="246.0112" y2="246.0112"/><polygon fill="#000000" points="623.5,242.0112,613.5,246.0112,623.5,250.0112,619.5,246.0112" style="stroke:#000000;stroke-width:1.0;"/><text fill="#000000" font-family="Verdana" font-size="13" lengthAdjust="spacing" textLength="190" x="619.5" y="228.2817">D&#233;marre le conteneur Nginx</text><polygon fill="#000000" points="425.5,271.8105,415.5,275.8105,425.5,279.8105,421.5,275.8105" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="419.5" x2="606.5" y1="275.8105" y2="275.8105"/><text fill="#000000" font-family="Verdana" font-size="13" lengthAdjust="spacing" textLength="118" x="431.5" y="271.0811">&#201;tat : T&#226;che 1 OK</text><polygon fill="#000000" points="804.5,301.6099,814.5,305.6099,804.5,309.6099,808.5,305.6099" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;" x1="414.5" x2="810.5" y1="305.6099" y2="305.6099"/><text fill="#000000" font-family="Verdana" font-size="13" lengthAdjust="spacing" textLength="106" x="421.5" y="300.8804">Planifie T&#226;che 2</text><line style="stroke:#000000;stroke-width:1.0;" x1="826.5" x2="868.5" y1="335.4092" y2="335.4092"/><line style="stroke:#000000;stroke-width:1.0;" x1="868.5" x2="868.5" y1="335.4092" y2="348.4092"/><line style="stroke:#000000;stroke-width:1.0;" x1="827.5" x2="868.5" y1="348.4092" y2="348.4092"/><polygon fill="#000000" points="837.5,344.4092,827.5,348.4092,837.5,352.4092,833.5,348.4092" style="stroke:#000000;stroke-width:1.0;"/><text fill="#000000" font-family="Verdana" font-size="13" lengthAdjust="spacing" textLength="190" x="833.5" y="330.6797">D&#233;marre le conteneur Nginx</text><polygon fill="#000000" points="420.5,374.2085,410.5,378.2085,420.5,382.2085,416.5,378.2085" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="414.5" x2="820.5" y1="378.2085" y2="378.2085"/><text fill="#000000" font-family="Verdana" font-size="13" lengthAdjust="spacing" textLength="118" x="426.5" y="373.479">&#201;tat : T&#226;che 2 OK</text><!--SRC=[VOynKiCm44LxdM9H1OKBgqn14pecm4nWtD1ivCNHOCjcBIVX25o3pkVmnLWvOvF942hDwl_z_-rLs595q9Jel59eGytmqX8hjQaFe9TbrmPYME-HAwq06kJWh6lG1z0hz5WGQy0MLWMVordDxxARZdgMNf3DKJQAV0vIgbJiX-GsHi82yjf6c_pjd2MmJ1W8aeIfAPsLLIE3HpcY-apsj05VE7-8fxXTT4Om5QFcn2KFFK59eDV7KFtghuS-O81yw5idihWCo2iL7nsrDrD0behoLA9tRuxWUVYsMuBqjqok5Cjal1lw2fd7BblxG9uwXeUHBzfcek4hbY_cG7YyLpcTfiu0vWy0Sm9Wb5Wcuxy0vZA0EGSmwdIKdHy0]--></g></svg></div></section><section class="chapter"><h3 id="exemple-concret-d-ployer-un-service-nginx" data-toc="exemple-concret-d-ployer-un-service-nginx">Exemple Concret : D&eacute;ployer un service Nginx</h3><section class="procedure-steps"><h3 id="z3x0o0c_88" data-toc="z3x0o0c_88">Lancement de notre premier service</h3><ol class="list _decimal" id="z3x0o0c_90" type="1"><li class="list__item" id="z3x0o0c_96"><p id="z3x0o0c_98"><span class="control" id="z3x0o0c_99">Assurez-vous d'&ecirc;tre sur un n&oelig;ud manager de votre cluster.</span></p></li><li class="list__item" id="z3x0o0c_97"><p id="z3x0o0c_100"><span class="control" id="z3x0o0c_103">Cr&eacute;ez le service :</span></p><div class="code-block" data-lang="bash">
+docker service create \
+  --name web-server \
+  --replicas 2 \
+  --publish published=8080,target=80 \
+  nginx:latest
+</div><ul class="list _bullet" id="z3x0o0c_102"><li class="list__item" id="z3x0o0c_104"><p id="z3x0o0c_107"><code class="code" id="z3x0o0c_108">--name web-server</code>: On nomme notre service.</p></li><li class="list__item" id="z3x0o0c_105"><p id="z3x0o0c_109"><code class="code" id="z3x0o0c_110">--replicas 2</code>: On demande &agrave; Swarm de maintenir 2 instances de ce conteneur.</p></li><li class="list__item" id="z3x0o0c_106"><p id="z3x0o0c_111"><code class="code" id="z3x0o0c_112">--publish ...</code>: On expose le port 80 du service sur le port 8080 de <span class="control" id="z3x0o0c_113">tous les n&oelig;uds du cluster</span>. C'est le * <span class="emphasis" id="z3x0o0c_114">Routing Mesh</span>*.</p></li></ul></li></ol><aside class="prompt" data-type="note" data-title="Avec DinD, il faut exécuter la commande sur le noeud manager" id="z3x0o0c_91"><div class="code-block" data-lang="bash">
+docker exec manager \
+  docker service create \
+  --name web-server \
+  --replicas 2 \
+  --publish published=8080,target=80 \
+  nginx:latest
+</div></aside><ol class="list _decimal" id="z3x0o0c_92" type="1" start="3"><li class="list__item" id="z3x0o0c_116"><p id="z3x0o0c_118"><span class="control" id="z3x0o0c_121">Inspectez votre service :</span></p><div class="code-block" data-lang="bash">
+# Voir la liste des services
+docker service ls
+
+# Voir les tâches (conteneurs) de notre service
+docker service ps web-server
+</div><p id="z3x0o0c_120">Vous verrez que Swarm a r&eacute;parti les deux t&acirc;ches sur vos diff&eacute;rents n&oelig;uds.</p></li><li class="list__item" id="z3x0o0c_117"><p id="z3x0o0c_122"><span class="control" id="z3x0o0c_123">Ajoutez la ligne suivante</span> sur le service manager de docker-compose-swarm.yml pour exposer le port 8080. Ceci n'est n&eacute;c&eacute;ssaire que si vous utilisez <code class="code" id="z3x0o0c_124">DinD</code> car le port expos&eacute; sur le docker dun conteneur manager doit aussi l'&ecirc;tre sur celui de la machine h&ocirc;te.</p></li></ol><div class="code-block" data-lang="yaml">
+ports:
+  - &quot;8080:8080&quot;
+</div><p id="z3x0o0c_94">5. <span class="control" id="z3x0o0c_125">Testez l'acc&egrave;s :</span> Ouvrez votre navigateur et allez sur <code class="code" id="z3x0o0c_126">http://&lt;IP_DE_NIMPORTE_QUEL_NOEUD&gt;:8080</code>. M&ecirc;me si vous acc&eacute;dez &agrave; un worker qui ne fait pas tourner le conteneur, le Routing Mesh redirigera votre requ&ecirc;te vers un n&oelig;ud qui l'h&eacute;berge. C'est magique !</p><aside class="prompt" data-type="note" data-title="" id="z3x0o0c_95"><p id="z3x0o0c_127">Avec <code class="code" id="z3x0o0c_128">DinD</code>, il faut replacer l'IP du noeud pas <code class="code" id="z3x0o0c_129">localhost</code></p></aside><ol class="list _decimal"></ol></section></section></section><section class="chapter"><h2 id="3-2-gestion-des-r-pliques-et-scalabilit-s-adapter-la-demande" data-toc="3-2-gestion-des-r-pliques-et-scalabilit-s-adapter-la-demande">3.2. Gestion des R&eacute;pliques et Scalabilit&eacute; : S'adapter &agrave; la demande</h2><section class="chapter"><h3 id="le-probl-me-le-pic-de-trafic-de-20h" data-toc="le-probl-me-le-pic-de-trafic-de-20h">Le Probl&egrave;me : Le pic de trafic de 20h !</h3><p id="z3x0o0c_133">Votre service <code class="code" id="z3x0o0c_136">web-server</code> tourne avec 2 r&eacute;pliques. Mais &agrave; 20h, tout le monde se connecte. Votre site devient lent. Vous avez besoin de plus de puissance, et vite !</p><p id="z3x0o0c_134"><span class="control" id="z3x0o0c_137">Comment augmenter la capacit&eacute; de mon service pour g&eacute;rer une charge plus importante, sans aucune interruption ?</span></p><p id="z3x0o0c_135">C'est comme ouvrir de <span class="control" id="z3x0o0c_138">nouvelles caisses</span> dans un supermarch&eacute; quand les files d'attente s'allongent. Vous ne fermez pas le magasin pour le faire. Vous ouvrez simplement une caisse, puis une autre, et le flux de clients se r&eacute;partit naturellement. C'est la <span class="control" id="z3x0o0c_139">scalabilit&eacute; horizontale</span>.</p></section><section class="chapter"><h3 id="la-th-orie-changer-l-tat-d-sir-avec-docker-service-scale" data-toc="la-th-orie-changer-l-tat-d-sir-avec-docker-service-scale">La Th&eacute;orie : Changer l'&eacute;tat d&eacute;sir&eacute; avec <code class="code" id="z3x0o0c_145">docker service scale</code></h3><p id="z3x0o0c_141">La commande la plus simple et la plus puissante de Swarm est peut-&ecirc;tre <code class="code" id="z3x0o0c_146">docker service scale</code>. Elle permet de modifier le nombre de r&eacute;pliques d'un service existant. Vous changez simplement votre objectif sur le thermostat, et Swarm s'occupe du reste.</p><p id="z3x0o0c_142">La syntaxe est triviale : <code class="code" id="z3x0o0c_147">docker service scale &lt;NOM_DU_SERVICE&gt;=&lt;NOMBRE_DE_REPLIQUES&gt;</code></p><p id="z3x0o0c_143">Lorsque vous augmentez le nombre de r&eacute;pliques :</p><ol class="list _decimal" id="z3x0o0c_144" type="1"><li class="list__item" id="z3x0o0c_148"><p id="z3x0o0c_151">Le manager d&eacute;tecte que l'&eacute;tat actuel (ex: 2 r&eacute;pliques) ne correspond plus &agrave; l'&eacute;tat d&eacute;sir&eacute; (ex: 5 r&eacute;pliques).</p></li><li class="list__item" id="z3x0o0c_149"><p id="z3x0o0c_152">Il planifie 3 nouvelles t&acirc;ches sur les workers les plus disponibles.</p></li><li class="list__item" id="z3x0o0c_150"><p id="z3x0o0c_153">Le Routing Mesh int&egrave;gre imm&eacute;diatement ces nouvelles t&acirc;ches dans son &eacute;quilibrage de charge.</p></li></ol></section><section class="chapter"><h3 id="exercice-2-g-rer-un-pic-de-charge" data-toc="exercice-2-g-rer-un-pic-de-charge">Exercice 2 : G&eacute;rer un pic de charge</h3><ol class="list _decimal" id="z3x0o0c_154" type="1"><li class="list__item" id="z3x0o0c_156"><p id="z3x0o0c_161">Assurez-vous que votre service <code class="code" id="z3x0o0c_162">web-server</code> de l'exercice pr&eacute;c&eacute;dent est toujours en cours d'ex&eacute;cution avec 2 r&eacute;pliques.</p></li><li class="list__item" id="z3x0o0c_157"><p id="z3x0o0c_163">Utilisez <code class="code" id="z3x0o0c_164">docker service ps web-server</code> pour voir o&ugrave; tournent les conteneurs.</p></li><li class="list__item" id="z3x0o0c_158"><p id="z3x0o0c_165">Simulez un pic de charge en scalant le service &agrave; <span class="control" id="z3x0o0c_166">5 r&eacute;pliques</span>.</p></li><li class="list__item" id="z3x0o0c_159"><p id="z3x0o0c_167">V&eacute;rifiez &agrave; nouveau avec <code class="code" id="z3x0o0c_168">docker service ps</code> que 3 nouvelles t&acirc;ches ont &eacute;t&eacute; cr&eacute;&eacute;es et sont r&eacute;parties sur votre cluster.</p></li><li class="list__item" id="z3x0o0c_160"><p id="z3x0o0c_169">Simulez la fin du pic de charge en revenant &agrave; <span class="control" id="z3x0o0c_170">3 r&eacute;pliques</span>. Observez comment Swarm arr&ecirc;te 2 des t&acirc;ches.</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h4 id="correction-exercice-2" data-toc="correction-exercice-2">Correction exercice 2</h4></div><div class="collapse__content"><section class="procedure-steps"><h3 id="z3x0o0c_171" data-toc="z3x0o0c_171">Étapes de la solution</h3><ol class="list _decimal" id="z3x0o0c_173" type="1"><li class="list__item" id="z3x0o0c_174"><p id="z3x0o0c_179"><span class="control" id="z3x0o0c_181">V&eacute;rification initiale :</span></p><div class="code-block" data-lang="bash">
+docker service ls
+# S'assurer que web-server a bien 2/2 répliques
+</div></li><li class="list__item" id="z3x0o0c_175"><p id="z3x0o0c_182"><span class="control" id="z3x0o0c_184">Mise &agrave; l'&eacute;chelle vers le haut (scale up) :</span></p><div class="code-block" data-lang="bash">
+docker service scale web-server=5
+</div></li><li class="list__item" id="z3x0o0c_176"><p id="z3x0o0c_185"><span class="control" id="z3x0o0c_188">V&eacute;rification de la mise &agrave; l'&eacute;chelle :</span></p><div class="code-block" data-lang="bash">
+# Attendre quelques secondes...
+docker service ps web-server
+</div><p id="z3x0o0c_187">La sortie devrait maintenant lister 5 t&acirc;ches avec le statut <code class="code" id="z3x0o0c_189">Running</code>. Vous pouvez voir sur quels n&oelig;uds elles ont &eacute;t&eacute; d&eacute;ploy&eacute;es.</p></li><li class="list__item" id="z3x0o0c_177"><p id="z3x0o0c_190"><span class="control" id="z3x0o0c_192">Mise &agrave; l'&eacute;chelle vers le bas (scale down) :</span></p><div class="code-block" data-lang="bash">
+docker service scale web-server=3
+</div></li><li class="list__item" id="z3x0o0c_178"><p id="z3x0o0c_193"><span class="control" id="z3x0o0c_196">V&eacute;rification finale :</span></p><div class="code-block" data-lang="bash">
+docker service ps web-server
+</div><p id="z3x0o0c_195">Vous verrez maintenant 3 t&acirc;ches <code class="code" id="z3x0o0c_197">Running</code> et 2 t&acirc;ches plus anciennes avec le statut <code class="code" id="z3x0o0c_198">Shutdown</code>. Swarm a intelligemment arr&ecirc;t&eacute; les instances exc&eacute;dentaires.</p></li></ol><ol class="list _decimal"></ol></section></div></div></section></section></section><section class="chapter"><h2 id="3-3-mise-jour-et-rollback-de-services-voluer-sans-tout-casser" data-toc="3-3-mise-jour-et-rollback-de-services-voluer-sans-tout-casser">3.3. Mise &agrave; Jour et Rollback de Services : &Eacute;voluer sans tout casser</h2><section class="chapter"><h3 id="le-probl-me-d-ployer-la-v2-sans-effrayer-les-utilisateurs" data-toc="le-probl-me-d-ployer-la-v2-sans-effrayer-les-utilisateurs">Le Probl&egrave;me : D&eacute;ployer la V2 sans effrayer les utilisateurs</h3><p id="z3x0o0c_202">Votre &eacute;quipe a d&eacute;velopp&eacute; une nouvelle version de l'application. La nouvelle image Docker <code class="code" id="z3x0o0c_204">nginx:1.21-alpine</code> est pr&ecirc;te. Comment la d&eacute;ployer pour remplacer l'ancienne version, sans que les utilisateurs ne voient une page d'erreur, m&ecirc;me pendant une seconde ? Et si la V2 contient un bug majeur, comment revenir en arri&egrave;re rapidement ?</p><p id="z3x0o0c_203">C'est l'&eacute;quivalent de <span class="control" id="z3x0o0c_205">changer les moteurs d'un avion en plein vol</span>. Vous ne pouvez pas arr&ecirc;ter tous les moteurs en m&ecirc;me temps. Vous devez les remplacer un par un, en vous assurant que l'avion continue de voler &agrave; chaque &eacute;tape. C'est une <span class="control" id="z3x0o0c_206">mise &agrave; jour progressive</span> ou &quot;rolling update&quot;.</p></section><section class="chapter"><h3 id="la-th-orie-docker-service-update-et-la-magie-du-d-ploiement-continu" data-toc="la-th-orie-docker-service-update-et-la-magie-du-d-ploiement-continu">La Th&eacute;orie : <code class="code" id="z3x0o0c_215">docker service update</code> et la magie du d&eacute;ploiement continu</h3><p id="z3x0o0c_208">La commande <code class="code" id="z3x0o0c_216">docker service update</code> permet de modifier n'importe quel param&egrave;tre d'un service existant, y compris le plus important : son image.</p><p id="z3x0o0c_209">Par d&eacute;faut, Swarm applique une strat&eacute;gie de &quot;rolling update&quot; :</p><ol class="list _decimal" id="z3x0o0c_210" type="1"><li class="list__item" id="z3x0o0c_217"><p id="z3x0o0c_221">Il arr&ecirc;te une ancienne t&acirc;che (conteneur v1).</p></li><li class="list__item" id="z3x0o0c_218"><p id="z3x0o0c_222">Il d&eacute;marre une nouvelle t&acirc;che avec la nouvelle image (conteneur v2).</p></li><li class="list__item" id="z3x0o0c_219"><p id="z3x0o0c_223">Il attend que la nouvelle t&acirc;che soit &quot;saine&quot; (en cours d'ex&eacute;cution).</p></li><li class="list__item" id="z3x0o0c_220"><p id="z3x0o0c_224">Il passe &agrave; la t&acirc;che suivante, et ainsi de suite.</p></li></ol><p id="z3x0o0c_212">On peut contr&ocirc;ler ce comportement avec des options comme :</p><ul class="list _bullet" id="z3x0o0c_213"><li class="list__item" id="z3x0o0c_225"><p id="z3x0o0c_227"><code class="code" id="z3x0o0c_228">--update-parallelism N</code>: Mettre &agrave; jour N t&acirc;ches &agrave; la fois.</p></li><li class="list__item" id="z3x0o0c_226"><p id="z3x0o0c_229"><code class="code" id="z3x0o0c_230">--update-delay D</code>: Attendre D secondes entre chaque mise &agrave; jour.</p></li></ul><p id="z3x0o0c_214">Et si &ccedil;a se passe mal ? <code class="code" id="z3x0o0c_231">docker service rollback &lt;NOM_DU_SERVICE&gt;</code> permet d'annuler la mise &agrave; jour et de revenir imm&eacute;diatement &agrave; la configuration pr&eacute;c&eacute;dente.</p></section><section class="chapter"><h3 id="exercice-3-mettre-jour-et-revenir-en-arri-re" data-toc="exercice-3-mettre-jour-et-revenir-en-arri-re">Exercice 3 : Mettre &agrave; jour et revenir en arri&egrave;re</h3><ol class="list _decimal" id="z3x0o0c_232" type="1"><li class="list__item" id="z3x0o0c_234"><p id="z3x0o0c_238">Cr&eacute;ez un nouveau service avec une image sp&eacute;cifique d'Alpine Linux :</p><div class="code-block" data-lang="bash">
+docker service create \
+  --name my-os \
+  --replicas 3 \
+  alpine:3.14
+</div><p id="z3x0o0c_240">(Note : ce service va d&eacute;marrer et s'arr&ecirc;ter imm&eacute;diatement, c'est normal car Alpine n'a pas de commande longue &agrave; ex&eacute;cuter. <code class="code" id="z3x0o0c_242">docker service ps my-os</code> vous montrera les t&acirc;ches qui tentent de red&eacute;marrer). Pour le rendre persistant, ajoutons une commande :</p><div class="code-block" data-lang="bash">
+# Supprimons le service précédent
+docker service rm my-os
+# Créons le bon service
+docker service create \
+  --name my-os \
+  --replicas 3 \
+  alpine:3.14 sh -c &quot;sleep 3600&quot;
+</div></li><li class="list__item" id="z3x0o0c_235"><p id="z3x0o0c_243">Mettez &agrave; jour le service pour utiliser la version <code class="code" id="z3x0o0c_244">alpine:3.15</code>. Observez avec <code class="code" id="z3x0o0c_245">docker service ps my-os</code> comment les anciennes t&acirc;ches sont arr&ecirc;t&eacute;es et les nouvelles d&eacute;marr&eacute;es.</p></li><li class="list__item" id="z3x0o0c_236"><p id="z3x0o0c_246">Simulez une mise &agrave; jour rat&eacute;e en essayant de d&eacute;ployer une version qui n'existe pas, comme <code class="code" id="z3x0o0c_247">alpine:does-not-exist</code>. Observez le r&eacute;sultat.</p></li><li class="list__item" id="z3x0o0c_237"><p id="z3x0o0c_248">Effectuez un rollback pour revenir &agrave; la version qui fonctionnait (<code class="code" id="z3x0o0c_249">alpine:3.15</code>).</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h4 id="correction-exercice-3" data-toc="correction-exercice-3">Correction exercice 3</h4></div><div class="collapse__content"><section class="procedure-steps"><h3 id="z3x0o0c_250" data-toc="z3x0o0c_250">Étapes de la solution</h3><ol class="list _decimal" id="z3x0o0c_252" type="1"><li class="list__item" id="z3x0o0c_253"><p id="z3x0o0c_257"><span class="control" id="z3x0o0c_260">Cr&eacute;ation du service initial :</span></p><div class="code-block" data-lang="bash">
+docker service create \
+  --name my-os --replicas 3 alpine:3.14 sh -c &quot;sleep 3600&quot;
+</div><p id="z3x0o0c_259">V&eacute;rifiez avec <code class="code" id="z3x0o0c_261">docker service ps my-os</code> que vous avez 3 t&acirc;ches <code class="code" id="z3x0o0c_262">alpine:3.14</code> en cours.</p></li><li class="list__item" id="z3x0o0c_254"><p id="z3x0o0c_263"><span class="control" id="z3x0o0c_266">Mise &agrave; jour vers la version 3.15 :</span></p><div class="code-block" data-lang="bash">
+docker service update --image alpine:3.15 my-os
+</div><p id="z3x0o0c_265">Si vous lancez <code class="code" id="z3x0o0c_267">docker service ps my-os</code> plusieurs fois rapidement, vous verrez le processus de rolling update en action : des t&acirc;ches 3.14 en <code class="code" id="z3x0o0c_268">Shutdown</code> et des t&acirc;ches 3.15 en <code class="code" id="z3x0o0c_269">Running</code>.</p></li><li class="list__item" id="z3x0o0c_255"><p id="z3x0o0c_270"><span class="control" id="z3x0o0c_273">Simuler une mise &agrave; jour rat&eacute;e :</span></p><div class="code-block" data-lang="bash">
+docker service update --image alpine:does-not-exist my-os
+</div><p id="z3x0o0c_272">Apr&egrave;s un moment, <code class="code" id="z3x0o0c_274">docker service ps my-os</code> montrera des t&acirc;ches en &eacute;chec avec un message d'erreur comme &quot;no such image&quot;. Le service sera dans un &eacute;tat &quot;en pause&quot; au milieu de la mise &agrave; jour.</p></li><li class="list__item" id="z3x0o0c_256"><p id="z3x0o0c_275"><span class="control" id="z3x0o0c_278">Effectuer un rollback :</span></p><div class="code-block" data-lang="bash">
+docker service rollback my-os
+</div><p id="z3x0o0c_277">Swarm va imm&eacute;diatement annuler la mise &agrave; jour rat&eacute;e et red&eacute;ployer des t&acirc;ches avec la configuration pr&eacute;c&eacute;dente qui fonctionnait, c'est-&agrave;-dire <code class="code" id="z3x0o0c_279">alpine:3.15</code>. V&eacute;rifiez avec <code class="code" id="z3x0o0c_280">docker service ps my-os</code>: vous devriez revoir 3 t&acirc;ches <code class="code" id="z3x0o0c_281">alpine:3.15</code> en &eacute;tat <code class="code" id="z3x0o0c_282">Running</code>.</p></li></ol><ol class="list _decimal"></ol></section></div></div></section></section></section><section class="chapter"><h2 id="3-4-d-ploiement-de-stacks-avec-docker-compose-l-orchestre-au-complet" data-toc="3-4-d-ploiement-de-stacks-avec-docker-compose-l-orchestre-au-complet">3.4. D&eacute;ploiement de Stacks avec Docker Compose : L'orchestre au complet</h2><section class="chapter"><h3 id="le-probl-me-la-multiplication-des-commandes" data-toc="le-probl-me-la-multiplication-des-commandes">Le Probl&egrave;me : La multiplication des commandes</h3><p id="z3x0o0c_285">Utiliser <code class="code" id="z3x0o0c_288">docker service create</code> pour chaque service de notre application de vote (vote, result, worker, redis, db) serait fastidieux et source d'erreurs. Nous avions r&eacute;solu ce probl&egrave;me localement avec Docker Compose.</p><p id="z3x0o0c_286"><span class="control" id="z3x0o0c_289">Comment peut-on d&eacute;ployer toute notre application multi-services sur Swarm, en utilisant la simplicit&eacute; d'un fichier <code class="code" id="z3x0o0c_290">docker-compose.yml</code>?</span></p><p id="z3x0o0c_287">La r&eacute;ponse est : <span class="control" id="z3x0o0c_291">on peut !</span> Swarm est nativement capable de comprendre les fichiers Docker Compose (version 3 et plus). Un ensemble de services d&eacute;ploy&eacute;s ensemble &agrave; partir d'un fichier Compose s'appelle une <span class="control" id="z3x0o0c_292">Stack</span>.</p></section><section class="chapter"><h3 id="la-th-orie-docker-stack-deploy-et-la-cl-deploy" data-toc="la-th-orie-docker-stack-deploy-et-la-cl-deploy">La Th&eacute;orie : <code class="code" id="z3x0o0c_301">docker stack deploy</code> et la cl&eacute; <code class="code" id="z3x0o0c_302">deploy</code></h3><p id="z3x0o0c_294">Pour adapter un fichier <code class="code" id="z3x0o0c_303">docker-compose.yml</code> pour Swarm, on utilise une cl&eacute; sp&eacute;ciale : <code class="code" id="z3x0o0c_304">deploy</code>. Tout ce qui concerne l'orchestration (nombre de r&eacute;pliques, strat&eacute;gie de mise &agrave; jour, contraintes de placement) se met sous cette cl&eacute;.</p><p id="z3x0o0c_295"><span class="control" id="z3x0o0c_305">Exemple d'un <code class="code" id="z3x0o0c_306">docker-compose.yml</code> adapt&eacute; pour Swarm :</span></p><div class="code-block" data-lang="yaml">
+version: &quot;3.8&quot;
+
+services:
+  web:
+    image: nginx:latest
+    ports:
+      - &quot;8080:80&quot;
+    deploy:
+      replicas: 3
+      update_config:
+        parallelism: 1
+        delay: 10s
+      restart_policy:
+        condition: on-failure
+# ... les réseaux sont créés en mode &quot;overlay&quot; par défaut
+</div><p id="z3x0o0c_297">La commande pour d&eacute;ployer ceci n'est pas <code class="code" id="z3x0o0c_307">docker-compose up</code>, mais : <code class="code" id="z3x0o0c_308">docker stack deploy -c &lt;fichier_compose&gt; &lt;nom_de_la_stack&gt;</code></p><p id="z3x0o0c_298">Swarm va alors lire ce fichier et ex&eacute;cuter tous les <code class="code" id="z3x0o0c_309">docker service create</code> n&eacute;cessaires pour vous.</p><aside class="prompt" data-type="note" data-title="" id="z3x0o0c_299"><p id="z3x0o0c_310">Avec Multipass, il faut d'abord transf&eacute;rer le fichier &agrave; la VM</p><div class="code-block" data-lang="bash">
+multipass transfer docker-stack.yml manager:/home/ubuntu/
+
+multipass exec manager -- docker stack deploy -c /home/ubuntu/docker-stack.yml webapp
+</div></aside></section></section><section class="chapter"><h2 id="exemple-d-ployer-l-application-de-vote-en-mode-swarm" data-toc="exemple-d-ployer-l-application-de-vote-en-mode-swarm">Exemple : D&eacute;ployer l'Application de Vote en mode Swarm</h2><p id="z3x0o0c_312">Reprenons notre application de vote du premier module.</p><p id="z3x0o0c_313"><span class="control" id="z3x0o0c_318">Votre mission :</span></p><ol class="list _decimal" id="z3x0o0c_314" type="1"><li class="list__item" id="z3x0o0c_319"><p id="z3x0o0c_323">Cr&eacute;ez un fichier <code class="code" id="z3x0o0c_324">docker-compose.yml</code> adapt&eacute; pour un d&eacute;ploiement sur Swarm.</p></li><li class="list__item" id="z3x0o0c_320"><p id="z3x0o0c_325">D&eacute;ployez cette application en tant que stack nomm&eacute;e <code class="code" id="z3x0o0c_326">voteapp</code>.</p></li><li class="list__item" id="z3x0o0c_321"><p id="z3x0o0c_327">V&eacute;rifiez que tous les services tournent correctement.</p></li><li class="list__item" id="z3x0o0c_322"><p id="z3x0o0c_328">Mettez &agrave; l'&eacute;chelle le service <code class="code" id="z3x0o0c_329">vote</code> &agrave; 4 r&eacute;pliques.</p></li></ol><p id="z3x0o0c_315"><span class="control" id="z3x0o0c_330">Cahier des charges pour le <code class="code" id="z3x0o0c_331">docker-compose.yml</code>:</span></p><ul class="list _bullet" id="z3x0o0c_316"><li class="list__item" id="z3x0o0c_332"><p id="z3x0o0c_339">Utilisez les m&ecirc;mes services que dans le TP du Module 1.</p></li><li class="list__item" id="z3x0o0c_333"><p id="z3x0o0c_340">Pour chaque service, ajoutez une section <code class="code" id="z3x0o0c_341">deploy</code>.</p></li><li class="list__item" id="z3x0o0c_334"><p id="z3x0o0c_342">Le service <code class="code" id="z3x0o0c_343">vote</code> aura <span class="control" id="z3x0o0c_344">2 r&eacute;pliques</span>.</p></li><li class="list__item" id="z3x0o0c_335"><p id="z3x0o0c_345">Le service <code class="code" id="z3x0o0c_346">result</code> aura <span class="control" id="z3x0o0c_347">1 r&eacute;plique</span>.</p></li><li class="list__item" id="z3x0o0c_336"><p id="z3x0o0c_348">Le service <code class="code" id="z3x0o0c_349">worker</code> aura <span class="control" id="z3x0o0c_350">1 r&eacute;plique</span>.</p></li><li class="list__item" id="z3x0o0c_337"><p id="z3x0o0c_351">Les services <code class="code" id="z3x0o0c_352">redis</code> et <code class="code" id="z3x0o0c_353">db</code> n'auront qu' <span class="control" id="z3x0o0c_354">1 r&eacute;plique</span> (ce sont des services &quot;stateful&quot;, la mise &agrave; l'&eacute;chelle est plus complexe et sera vue plus tard).</p></li><li class="list__item" id="z3x0o0c_338"><p id="z3x0o0c_355">D&eacute;finissez des politiques de red&eacute;marrage (<code class="code" id="z3x0o0c_356">restart_policy</code>) en cas d'&eacute;chec (<code class="code" id="z3x0o0c_357">on-failure</code>).</p></li></ul><section class="chapter"><h3 id="proc-dure" data-toc="proc-dure">Proc&egrave;dure</h3><p id="z3x0o0c_358">Voici le fichier <code class="code" id="z3x0o0c_365">docker-compose.yml</code> que nous avons vu au d&eacute;but de la formation.</p><div class="code-block" data-lang="yaml">
+services:
+  # --- Redis (front-tier) ---
+  redis:
+    image: redis:7-alpine
+    networks:
+      - front-tier
+    expose:
+      - &quot;6379&quot;
+
+  # --- Base PostgreSQL (back-tier) ---
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro # création de la table
+    networks:
+      - back-tier
+    expose:
+      - &quot;5432&quot;
+
+  # --- Application Python (vote) ---
+  vote:
+    build: ./vote
+    environment:
+      REDIS_HOST: redis
+      REDIS_PORT: &quot;6379&quot;
+    ports:
+      - &quot;5100:5000&quot;   # accessible depuis l’hôte
+    depends_on:
+      - redis
+    networks:
+      - front-tier
+
+  # --- Application Node.js (result) ---
+  result:
+    build: ./result
+    environment:
+      PGHOST: db
+      PGPORT: &quot;5432&quot;
+      PGDATABASE: ${POSTGRES_DB}
+      PGUSER: ${POSTGRES_USER}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - &quot;3100:3000&quot;   # accessible depuis l’hôte
+    depends_on:
+      - db
+    networks:
+      - back-tier
+
+  # --- Worker .NET (traitement) ---
+  worker:
+    build: ./worker
+    environment:
+      REDIS_HOST: redis
+      REDIS_PORT: &quot;6379&quot;
+      PGHOST: db
+      PGPORT: &quot;5432&quot;
+      PGDATABASE: ${POSTGRES_DB}
+      PGUSER: ${POSTGRES_USER}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+    depends_on:
+      - redis
+      - db
+    networks:
+      - front-tier   # pour lire les votes
+      - back-tier    # pour écrire les résultats
+
+# --- Réseaux ---
+networks:
+  front-tier:
+    driver: bridge
+  back-tier:
+    driver: bridge
+
+# --- Volumes ---
+volumes:
+  pgdata:
+</div><p id="z3x0o0c_360">Il y a plusieurs choses &agrave; modifier dans ce fichier pour pouvoir l'utiliser dans le contexte d'un d&eacute;ploiement Swarm.</p><ul class="list _bullet" id="z3x0o0c_361"><li class="list__item" id="z3x0o0c_366"><p id="z3x0o0c_370">build: : Le manager Swarm ne peut pas construire d'images. Il ne conna&icirc;t pas le contexte de build (./vote, ./result, etc.) qui se trouve sur notre machine locale. Il a besoin de tirer des images d&eacute;j&agrave; construites depuis un registre.</p></li><li class="list__item" id="z3x0o0c_367"><p id="z3x0o0c_371">volumes: (bind mount) : Le chemin ./db/init.sql est local &agrave; notre machine. Si le conteneur PostgreSQL est d&eacute;ploy&eacute; sur worker2, ce n&oelig;ud n'aura aucune id&eacute;e de l'existence de ce fichier.</p></li><li class="list__item" id="z3x0o0c_368"><p id="z3x0o0c_372">networks: : Le driver: bridge cr&eacute;e un r&eacute;seau local &agrave; une seule machine. Pour que les conteneurs communiquent entre les diff&eacute;rents n&oelig;uds du cluster, il faut un r&eacute;seau de type overlay.</p></li><li class="list__item" id="z3x0o0c_369"><p id="z3x0o0c_373">depends_on : Bien que les versions r&eacute;centes de Compose le g&egrave;rent mieux, en Swarm, la robustesse est assur&eacute;e par des deploy policies (restart, healthchecks) plut&ocirc;t que par l'ordre de d&eacute;marrage.</p></li></ul><section class="procedure-steps"><h3 id="z3x0o0c_362" data-toc="z3x0o0c_362">Plan d'action</h3><ol class="list _decimal" id="z3x0o0c_374" type="1"><li class="list__item" id="z3x0o0c_375"><p id="z3x0o0c_380">Cr&eacute;er un Registre Docker Local : Pour stocker nos images custom (vote, result, worker).</p></li><li class="list__item" id="z3x0o0c_376"><p id="z3x0o0c_381">Construire et Pousser les Images : Nous allons construire les images sur notre machine puis les pousser sur notre registre local.</p></li><li class="list__item" id="z3x0o0c_377"><p id="z3x0o0c_382">Adapter le Fichier Compose : Nous cr&eacute;erons un docker-stack.yml optimis&eacute; pour Swarm (sans build, avec des deploy policies et des r&eacute;seaux overlay).</p></li><li class="list__item" id="z3x0o0c_378"><p id="z3x0o0c_383">G&eacute;rer les Fichiers de Configuration : Nous transf&eacute;rerons les fichiers n&eacute;cessaires (.env, init.sql) sur le n&oelig;ud manager.</p></li><li class="list__item" id="z3x0o0c_379"><p id="z3x0o0c_384">D&eacute;ployer sur le Cluster.</p></li></ol><ol class="list _decimal"></ol></section><section class="procedure-steps"><h3 id="z3x0o0c_363" data-toc="z3x0o0c_363">Étapes du déploiement</h3><ol class="list _decimal"><li class="list__item" id="z3x0o0c_385"><p id="z3x0o0c_395"><span class="control" id="z3x0o0c_398">Lancer un Registre Docker Local</span></p><p id="z3x0o0c_396">Sur la macine h&ocirc;te, pas sur une VM</p><div class="code-block" data-lang="bash">
+docker run -d -p 5000:5000 --name registry registry:2
+</div></li><li class="list__item" id="z3x0o0c_386"><p id="z3x0o0c_399"><span class="control" id="z3x0o0c_401">Pr&eacute;parer, Construire et Pousser les Images</span></p><section class="procedure-steps" id="z3x0o0c_400"><ol class="list _decimal"><li class="list__item" id="z3x0o0c_402"><p id="z3x0o0c_404">Trouvez l'IP de votre machine h&ocirc;te sur le r&eacute;seau de Multipass. Les VMs Multipass devront contacter ce registre. localhost ne fonctionnera pas depuis une VM.</p><p id="z3x0o0c_405"><span class="control" id="z3x0o0c_412">Sur macOS</span></p><div class="code-block" data-lang="bash">
+ipconfig getifaddr en0 (ou en1 si en Wi-Fi)
+</div><p id="z3x0o0c_407"><span class="control" id="z3x0o0c_413">Sur Linux</span></p><div class="code-block" data-lang="bash">
+ip -4 addr show $(ip route | grep default | awk '{print $5}') | grep inet | awk '{print $2}' | cut -d/ -f1
+</div><p id="z3x0o0c_409"><span class="control" id="z3x0o0c_414">Sur Windows (WSL)</span></p><div class="code-block" data-lang="bash">
+ipconfig | findstr /i &quot;vEthernet (WSL)&quot; -A 4 | findstr /i &quot;IPv4&quot;
+</div><p id="z3x0o0c_411">Notez cette IP. Disons que c'est 192.168.1.100.</p></li><li class="list__item" id="z3x0o0c_403"><p id="z3x0o0c_415">Taguez, construisez et poussez chaque image custom en rempla&ccedil;ant &lt;VOTRE_IP_HOTE&gt; par l'IP trouv&eacute;e :</p><div class="code-block" data-lang="bash">
+# Image VOTE
+docker build -t &lt;VOTRE_IP_HOTE&gt;:5000/voteapp-vote ./vote
+docker push &lt;VOTRE_IP_HOTE&gt;:5000/voteapp-vote
+
+# Image RESULT
+docker build -t &lt;VOTRE_IP_HOTE&gt;:5000/voteapp-result ./result
+docker push &lt;VOTRE_IP_HOTE&gt;:5000/voteapp-result
+
+# Image WORKER
+docker build -t &lt;VOTRE_IP_HOTE&gt;:5000/voteapp-worker ./worker
+docker push &lt;VOTRE_IP_HOTE&gt;:5000/voteapp-worker
+</div></li></ol></section></li><p id="z3x0o0c_387">Cr&eacute;ez un nouveau fichier docker-stack.yml. C'est notre version adapt&eacute;e pour Swarm. Notez les changements :</p><ul class="list _bullet" id="z3x0o0c_388"><li class="list__item" id="z3x0o0c_417"><p id="z3x0o0c_420">build est remplac&eacute; par image avec le nom complet de l'image sur notre registre.</p></li><li class="list__item" id="z3x0o0c_418"><p id="z3x0o0c_421">Les r&eacute;seaux sont de type overlay.</p></li><li class="list__item" id="z3x0o0c_419"><p id="z3x0o0c_422">Un bloc deploy est ajout&eacute; pour g&eacute;rer les contraintes (par exemple, forcer la DB &agrave; tourner sur le manager pour trouver le fichier init.sql).</p></li></ul><aside class="prompt" data-type="warning" data-title="" id="z3x0o0c_389"><p>N'oubliez pas de remplacer `VOTRE_IP_HOTE` dans ce fichier !</p></aside><div class="code-block" data-lang="yaml">
+version: &quot;3.9&quot;
+
+services:
+  # --- Redis (front-tier) ---
+  redis:
+    image: redis:7-alpine
+    networks:
+      - front-tier
+
+  # --- Base PostgreSQL (back-tier) ---
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - /home/ubuntu/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    networks:
+      - back-tier
+    deploy:
+      placement:
+        constraints: [ node.role == manager ] # Force sur le manager pour trouver init.sql
+
+  # --- Application Python (vote) ---
+  vote:
+    image: &lt;VOTRE_IP_HOTE&gt;:5000/voteapp-vote  # &lt;-- IMAGE DU REGISTRE
+    environment:
+      REDIS_HOST: redis
+      REDIS_PORT: &quot;6379&quot;
+    ports:
+      - &quot;5100:5000&quot;
+    networks:
+      - front-tier
+
+  # --- Application Node.js (result) ---
+  result:
+    image: &lt;VOTRE_IP_HOTE&gt;:5000/voteapp-result # &lt;-- IMAGE DU REGISTRE
+    environment:
+      PGHOST: db
+      PGPORT: &quot;5432&quot;
+      PGDATABASE: ${POSTGRES_DB}
+      PGUSER: ${POSTGRES_USER}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - &quot;3100:3000&quot;
+    networks:
+      - back-tier
+
+  # --- Worker .NET (traitement) ---
+  worker:
+    image: &lt;VOTRE_IP_HOTE&gt;:5000/voteapp-worker # &lt;-- IMAGE DU REGISTRE
+    environment:
+      REDIS_HOST: redis
+      REDIS_PORT: &quot;6379&quot;
+      PGHOST: db
+      PGPORT: &quot;5432&quot;
+      PGDATABASE: ${POSTGRES_DB}
+      PGUSER: ${POSTGRES_USER}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+    networks:
+      - front-tier
+      - back-tier
+    deploy:
+      replicas: 2 # Exemple : on peut scaler le worker
+
+# --- Réseaux ---
+networks:
+  front-tier:
+    driver: overlay
+  back-tier:
+    driver: overlay
+
+# --- Volumes ---
+volumes:
+  pgdata:
+  # Le volume sera créé sur le noeud où le service db est déployé (ici le manager)
+</div><li class="list__item" id="z3x0o0c_391"><p id="z3x0o0c_423">Pr&eacute;parer les Fichiers de Configuration</p><p id="z3x0o0c_424">Cr&eacute;er un fichier .env pour les variables d'environnement :</p><div class="code-block" data-lang="none">
+POSTGRES_USER=postgres
+POSTGRES_PASSWORD=postgres
+POSTGRES_DB=voting_db
+</div></li><li class="list__item" id="z3x0o0c_392"><p id="z3x0o0c_426">D&eacute;ployer sur le Cluster Multipass</p><section class="procedure-steps" id="z3x0o0c_427"><ol class="list _decimal"><li class="list__item" id="z3x0o0c_428"><p>Transf&eacute;rez les fichiers n&eacute;cessaires sur le n&oelig;ud manager </p><div class="code-block" data-lang="bash">
+# Transférer le fichier de stack
+multipass transfer docker-stack.yml manager:/home/ubuntu/
+
+# Transférer le script d'initialisation de la BDD
+multipass transfer db/init.sql manager:/home/ubuntu/
+
+# Transférer les variables d'environnement
+multipass transfer .env manager:/home/ubuntu/
+</div></li><li class="list__item" id="z3x0o0c_429"><p id="z3x0o0c_431">D&eacute;ployez la stack !</p><div class="code-block" data-lang="bash">
+multipass exec manager -- bash -c export $(grep -v '^#' .env | xargs) 
+
+multipass exec manager -- docker stack deploy -c docker-stack.yml voteapp
+</div><ul class="list _bullet" id="z3x0o0c_433"><li class="list__item" id="z3x0o0c_434"><p id="z3x0o0c_437"><code class="code" id="z3x0o0c_438">grep -v '^#' .env | xargs</code> lit le fichier .env, ignore les commentaires et pr&eacute;pare les variables.</p></li><li class="list__item" id="z3x0o0c_435"><p id="z3x0o0c_439"><code class="code" id="z3x0o0c_440">export ...</code> les charge dans l'environnement.</p></li><li class="list__item" id="z3x0o0c_436"><p id="z3x0o0c_441"><code class="code" id="z3x0o0c_442">&amp;&amp; docker stack deploy ...</code> ex&eacute;cute le d&eacute;ploiement.</p></li></ul></li></ol></section></li><li class="list__item" id="z3x0o0c_393"><p id="z3x0o0c_443">V&eacute;rifier et Tester</p><p id="z3x0o0c_444"><span class="control" id="z3x0o0c_450">Verifier que tous les services sont lanc&eacute;s</span></p><div class="code-block" data-lang="bash">
+multipass exec manager -- docker service ls
+</div><p id="z3x0o0c_446"><span class="control" id="z3x0o0c_451">R&eacute;cup&eacute;rer l'IP du manager</span></p><div class="code-block" data-lang="bash">
+multipass info manager
+</div><p id="z3x0o0c_448"><span class="control" id="z3x0o0c_452">Tester les applications</span></p><ul class="list _bullet" id="z3x0o0c_449"><li class="list__item" id="z3x0o0c_453"><p id="z3x0o0c_455">Application de vote : <code class="code" id="z3x0o0c_456">http://&lt;IP_DU_NODE&gt;:5100</code></p></li><li class="list__item" id="z3x0o0c_454"><p id="z3x0o0c_457">Application de r&eacute;sultats : <code class="code" id="z3x0o0c_458">http://&lt;IP_DU_NODE&gt;:3100</code></p></li></ul></li><li class="list__item" id="z3x0o0c_394"><p id="z3x0o0c_459">Modifier le d&eacute;ploiement</p><p id="z3x0o0c_460"><span class="control" id="z3x0o0c_464">Mettre &agrave; l'&eacute;chelle</span></p><div class="code-block" data-lang="bash">
+multipass exec manager -- docker service scale voteapp_vote=4
+
+# Vérification de la mise à l'échelle
+multipass exec manager -- docker service ps voteapp_vote
+</div><p id="z3x0o0c_462"><span class="control" id="z3x0o0c_465">Nettoyer le d&eacute;ploiement</span></p><div class="code-block" data-lang="bash">
+multipass exec manager -- docker stack rm voteapp
+</div></li></ol></section><section class="chapter"><h4 id="alternative-au-registry-local" data-toc="alternative-au-registry-local">Alternative au registry local</h4><p id="z3x0o0c_466">Dans un contexte de d&eacute;ploiement professionnel, il sera judicieux de remplacer le registry local par Docker Hub. Pour cela, il faut bien entendu disposer d'un compte sur ce service.</p><section class="procedure-steps" id="z3x0o0c_467"><ol class="list _decimal"><li class="list__item" id="z3x0o0c_469"><p id="z3x0o0c_472">Se connecter &agrave; un compte Docker Hub</p><div class="code-block" data-lang="bash">
+docker login
+</div></li><li class="list__item" id="z3x0o0c_470"><p id="z3x0o0c_474">Construire, Tagger et Pousser les Images vers Docker Hub</p><div class="code-block" data-lang="bash">
+
+# Image VOTE
+docker build -t &lt;VOTRE_USERNAME_DOCKERHUB&gt;/voteapp-vote:latest ./vote
+docker push &lt;VOTRE_USERNAME_DOCKERHUB&gt;/voteapp-vote:latest
+
+# Image RESULT
+docker build -t &lt;VOTRE_USERNAME_DOCKERHUB&gt;/voteapp-result:latest ./result
+docker push &lt;VOTRE_USERNAME_DOCKERHUB&gt;/voteapp-result:latest
+
+# Image WORKER
+docker build -t &lt;VOTRE_USERNAME_DOCKERHUB&gt;/voteapp-worker:latest ./worker
+docker push &lt;VOTRE_USERNAME_DOCKERHUB&gt;/voteapp-worker:latest
+
+</div></li><li class="list__item" id="z3x0o0c_471"><p id="z3x0o0c_476">Mettre &agrave; Jour le Fichier docker-stack.yml</p><div class="code-block" data-lang="yaml">
+version: &quot;3.9&quot;
+
+services:
+  redis:
+    image: redis:7-alpine
+    networks:
+      - front-tier
+
+  db:
+    image: postgres:16-alpine
+    # ... (le reste de la config de la DB ne change pas)
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - /home/ubuntu/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    networks:
+      - back-tier
+    deploy:
+      placement:
+        constraints: [ node.role == manager ]
+
+  vote:
+    # --- CHANGEMENT ICI ---
+    image: &lt;VOTRE_USERNAME_DOCKERHUB&gt;/voteapp-vote:latest
+    environment:
+      REDIS_HOST: redis
+      REDIS_PORT: &quot;6379&quot;
+    ports:
+      - &quot;5100:5000&quot;
+    networks:
+      - front-tier
+
+  result:
+    # --- CHANGEMENT ICI ---
+    image: &lt;VOTRE_USERNAME_DOCKERHUB&gt;/voteapp-result:latest
+    environment:
+      PGHOST: db
+      PGPORT: &quot;5432&quot;
+      PGDATABASE: ${POSTGRES_DB}
+      PGUSER: ${POSTGRES_USER}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - &quot;3100:3000&quot;
+    networks:
+      - back-tier
+
+  worker:
+    # --- CHANGEMENT ICI ---
+    image: &lt;VOTRE_USERNAME_DOCKERHUB&gt;/voteapp-worker:latest
+    environment:
+      REDIS_HOST: redis
+      REDIS_PORT: &quot;6379&quot;
+      PGHOST: db
+      PGPORT: &quot;5432&quot;
+      PGDATABASE: ${POSTGRES_DB}
+      PGUSER: ${POSTGRES_USER}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+    networks:
+      - front-tier
+      - back-tier
+    deploy:
+      replicas: 2
+
+# Les réseaux et volumes ne changent pas
+networks:
+  front-tier:
+    driver: overlay
+  back-tier:
+    driver: overlay
+volumes:
+  pgdata:
+</div></li></ol></section><section class="chapter"><h5 id="important-images-publiques-vs-priv-es" data-toc="important-images-publiques-vs-priv-es">Important : Images Publiques vs Priv&eacute;es</h5><p id="z3x0o0c_478">Par d&eacute;faut, les images que vous poussez sur Docker Hub sont publiques. N'importe qui peut les t&eacute;l&eacute;charger. Pour ce projet de formation, c'est parfait et ne demande aucune configuration suppl&eacute;mentaire.</p><p id="z3x0o0c_479">Si vos images &eacute;taient priv&eacute;es, il faudrait que votre cluster Swarm s'authentifie aupr&egrave;s de Docker Hub. Pour cela, vous utiliseriez l'option `--with-registry-auth lors du d&eacute;ploiement.</p><p id="z3x0o0c_480">La commande ressemblerait &agrave; ceci :</p><div class="code-block" data-lang="bash">
+
+# D'abord, se connecter à Docker Hub DEPUIS le manager
+multipass exec manager -- docker login -u &lt;VOTRE_USERNAME&gt; -p &lt;VOTRE_MOT_DE_PASSE_OU_TOKEN&gt;
+
+# Ensuite, déployer avec l'authentification
+
+multipass exec manager -- bash -c &quot;export $(grep -v '^#' .env | xargs) &amp;&amp; docker stack deploy --with-registry-auth -c
+docker-stack.yml voteapp&quot;
+</div><p id="z3x0o0c_482">Cette option magique <code class="code" id="z3x0o0c_484">--with-registry-auth</code> prend les identifiants de connexion du manager et les distribue de mani&egrave;re s&eacute;curis&eacute;e aux workers pour qu'ils puissent, eux aussi t&eacute;l&eacute;charger les images priv&eacute;es.</p></section></section></section></section><section class="chapter"><h2 id="auto-valuation" data-toc="auto-valuation">Auto-&eacute;valuation</h2><p id="z3x0o0c_485">Testez vos connaissances ! Les r&eacute;ponses se trouvent &agrave; la fin de tout le support de formation.</p><p id="z3x0o0c_486"><span class="control" id="z3x0o0c_491">Questions &agrave; Choix Multiple :</span></p><ol class="list _decimal" id="z3x0o0c_487" type="1"><li class="list__item" id="z3x0o0c_492"><p id="z3x0o0c_495"><span class="control" id="z3x0o0c_496">Quelle est la principale diff&eacute;rence entre <code class="code" id="z3x0o0c_503">docker-compose up</code> et <code class="code" id="z3x0o0c_504">docker stack deploy</code>?</span> a) <code class="code" id="z3x0o0c_497">up</code> est pour le d&eacute;veloppement, <code class="code" id="z3x0o0c_498">deploy</code> est pour la production. b) <code class="code" id="z3x0o0c_499">up</code> fonctionne sur une seule machine, <code class="code" id="z3x0o0c_500">deploy</code> orchestre les services sur un cluster Swarm. c) <code class="code" id="z3x0o0c_501">up</code> utilise des fichiers YAML, <code class="code" id="z3x0o0c_502">deploy</code> utilise des fichiers JSON. d) Il n'y a aucune diff&eacute;rence, ce sont des alias.</p></li><li class="list__item" id="z3x0o0c_493"><p id="z3x0o0c_505"><span class="control" id="z3x0o0c_506">Qu'est-ce que le &quot;Routing Mesh&quot; de Docker Swarm ?</span> a) Un outil pour visualiser les connexions r&eacute;seau. b) Un r&eacute;seau qui connecte tous les managers entre eux. c) Un &eacute;quilibreur de charge interne qui rend un service accessible via le m&ecirc;me port sur n'importe quel n&oelig;ud du cluster. d) La politique de s&eacute;curit&eacute; r&eacute;seau par d&eacute;faut.</p></li><li class="list__item" id="z3x0o0c_494"><p id="z3x0o0c_507"><span class="control" id="z3x0o0c_508">Vous voulez mettre &agrave; jour un service en rempla&ccedil;ant 2 conteneurs &agrave; la fois, avec une pause de 5 secondes entre chaque lot. Quelle commande utiliseriez-vous ?</span> a) <code class="code" id="z3x0o0c_509">docker service update --image ... --replicas 2 --delay 5s my-service</code> b) <code class="code" id="z3x0o0c_510">docker service update --image ... --update-parallelism 2 --update-delay 5s my-service</code> c) <code class="code" id="z3x0o0c_511">docker service scale my-service=2 &amp;&amp; sleep 5</code> d) <code class="code" id="z3x0o0c_512">docker service update --image ... --batch-size 2 --wait 5s my-service</code></p></li></ol><p id="z3x0o0c_488"><span class="control" id="z3x0o0c_513">Questions Ouvertes :</span></p><ol class="list _decimal" id="z3x0o0c_489" type="1" start="4"><li class="list__item" id="z3x0o0c_514"><p id="z3x0o0c_516">Expliquez dans vos propres mots pourquoi une strat&eacute;gie de &quot;rolling update&quot; est cruciale pour les applications en production.</p></li><li class="list__item" id="z3x0o0c_515"><p id="z3x0o0c_517">Si vous avez un service avec 5 r&eacute;pliques et que vous le mettez &agrave; jour, combien de conteneurs (anciennes et nouvelles versions confondues) peuvent tourner au maximum en m&ecirc;me temps pendant la mise &agrave; jour si <code class="code" id="z3x0o0c_518">--update-parallelism</code> est r&eacute;gl&eacute; sur 2 ?</p></li></ol></section><section class="chapter"><h2 id="conclusion" data-toc="conclusion">Conclusion</h2><p id="z3x0o0c_519">Vous &ecirc;tes maintenant aux commandes ! Vous ne vous contentez plus de construire des clusters, vous les utilisez pour d&eacute;ployer, g&eacute;rer et faire &eacute;voluer des applications r&eacute;elles. Vous savez comment lancer un service, comment lui donner plus de puissance en un instant, et comment le mettre &agrave; jour de mani&egrave;re professionnelle, sans interruption. L'utilisation des stacks vous permet de g&eacute;rer des applications complexes aussi simplement qu'en local.</p><p id="z3x0o0c_520">Cependant, il reste des questions importantes. Comment nos applications peuvent-elles communiquer de mani&egrave;re s&eacute;curis&eacute;e ? Comment g&eacute;rer les mots de passe et les cl&eacute;s d'API sans les &eacute;crire en clair dans nos fichiers de configuration ? Comment g&eacute;rer la persistance des donn&eacute;es dans un monde distribu&eacute; ? Ce sont les sujets que nous aborderons dans le prochain module, en plongeant dans les r&eacute;seaux, les secrets et la gestion des donn&eacute;es dans Swarm.</p><section class="chapter"><h3 id="suggestions-de-projets-pour-pratiquer" data-toc="suggestions-de-projets-pour-pratiquer">Suggestions de Projets pour Pratiquer</h3><ul class="list _bullet" id="z3x0o0c_522"><li class="list__item" id="z3x0o0c_523"><p id="z3x0o0c_526"><span class="control" id="z3x0o0c_528">D&eacute;butant : D&eacute;ployer un site statique hautement disponible</span></p><ul class="list _bullet" id="z3x0o0c_527"><li class="list__item" id="z3x0o0c_529"><p id="z3x0o0c_531"><span class="control" id="z3x0o0c_532">Description :</span> D&eacute;ployez un site web statique simple (un <code class="code" id="z3x0o0c_533">index.html</code> de votre cr&eacute;ation) en utilisant l'image <code class="code" id="z3x0o0c_534">nginx</code>.</p></li><li class="list__item" id="z3x0o0c_530"><p id="z3x0o0c_535"><span class="control" id="z3x0o0c_536">Piste Technique :</span> Cr&eacute;ez un <code class="code" id="z3x0o0c_537">Dockerfile</code> qui copie votre <code class="code" id="z3x0o0c_538">index.html</code> dans une image Nginx. Poussez cette image sur Docker Hub. D&eacute;ployez-la ensuite sur votre Swarm avec 3 r&eacute;pliques. Simulez une panne en arr&ecirc;tant un des n&oelig;uds workers (<code class="code" id="z3x0o0c_539">docker node update --availability drain &lt;node_id&gt;</code>) et v&eacute;rifiez que votre site reste accessible.</p></li></ul></li><li class="list__item" id="z3x0o0c_524"><p id="z3x0o0c_540"><span class="control" id="z3x0o0c_542">Interm&eacute;diaire : Mettre en place un service de &quot;Healthcheck&quot;</span></p><ul class="list _bullet" id="z3x0o0c_541"><li class="list__item" id="z3x0o0c_543"><p id="z3x0o0c_545"><span class="control" id="z3x0o0c_546">Description :</span> D&eacute;ployez un service et configurez une v&eacute;rification de sant&eacute; (healthcheck) pour que Swarm puisse d&eacute;tecter si l'application &agrave; l'int&eacute;rieur du conteneur est r&eacute;ellement fonctionnelle.</p></li><li class="list__item" id="z3x0o0c_544"><p id="z3x0o0c_547"><span class="control" id="z3x0o0c_548">Piste Technique :</span> Dans le <code class="code" id="z3x0o0c_549">Dockerfile</code> d'une petite application web, utilisez l'instruction <code class="code" id="z3x0o0c_550">HEALTHCHECK</code>. D&eacute;ployez le service. Modifiez l'application pour qu'elle renvoie une erreur 500 et observez comment Swarm d&eacute;tecte que la t&acirc;che n'est plus saine et la red&eacute;marre.</p></li></ul></li><li class="list__item" id="z3x0o0c_525"><p id="z3x0o0c_551"><span class="control" id="z3x0o0c_553">Avanc&eacute; : Canary Deployment manuel</span></p><ul class="list _bullet" id="z3x0o0c_552"><li class="list__item" id="z3x0o0c_554"><p id="z3x0o0c_556"><span class="control" id="z3x0o0c_557">Description :</span> Simulez un &quot;canary deployment&quot; (d&eacute;ploiement canari). C'est une strat&eacute;gie o&ugrave; l'on d&eacute;ploie une nouvelle version sur un tr&egrave;s petit nombre d'instances pour la tester avec du trafic r&eacute;el avant de la g&eacute;n&eacute;raliser.</p></li><li class="list__item" id="z3x0o0c_555"><p id="z3x0o0c_558"><span class="control" id="z3x0o0c_559">Piste Technique :</span> D&eacute;ployez <code class="code" id="z3x0o0c_560">service_v1</code> avec 5 r&eacute;pliques. Cr&eacute;ez un <span class="control" id="z3x0o0c_561">deuxi&egrave;me service</span>, <code class="code" id="z3x0o0c_562">service_v2</code>, avec la nouvelle image et seulement 1 r&eacute;plique, mais sur le <span class="control" id="z3x0o0c_563">m&ecirc;me r&eacute;seau</span> et expos&eacute; sur un port diff&eacute;rent ou derri&egrave;re un reverse proxy comme Traefik (exploration avanc&eacute;e). Une fois la V2 valid&eacute;e, vous pouvez scaler <code class="code" id="z3x0o0c_564">service_v2</code> et scaler <code class="code" id="z3x0o0c_565">service_v1</code> &agrave; 0.</p></li></ul></li></ul></section></section><div class="last-modified">15 novembre 2025</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-02.html" class="navigation-links__prev">Module 2 : Introduction &agrave; l'Orchestration et &agrave; Docker Swarm</a><a href="module-04.html" class="navigation-links__next">Module 4 : R&eacute;seaux, Secrets et Persistance dans Swarm</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.22.0-b776/app.js"></script></body></html>
